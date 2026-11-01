@@ -1,0 +1,24 @@
+package kuznyechik
+
+import (
+	"bytes"
+	"testing"
+
+	"github.com/anishchenkoivan/grasshopper/internal/testutil"
+)
+
+var DecryptedText = testutil.HexDecode16("1122334455667700ffeeddccbbaa9988")
+var EncryptedText = testutil.HexDecode16("7f679d90bebc24305a468d42b9d4edcd")
+
+var Key = testutil.HexDecode32("8899aabbccddeeff0011223344556677fedcba98765432100123456789abcdef")
+
+func TestEncrypt(t *testing.T) {
+	var inputBuffer = [16]byte{}
+	copy(inputBuffer[:], DecryptedText[:])
+
+	Encrypt(&inputBuffer, &Key)
+
+	if !bytes.Equal(inputBuffer[:], EncryptedText[:]) {
+		t.Errorf("Encrypted text doesn't match: got %x, expected %x", inputBuffer, EncryptedText)
+	}
+}
