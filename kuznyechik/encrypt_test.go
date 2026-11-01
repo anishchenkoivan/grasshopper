@@ -16,7 +16,7 @@ func TestEncrypt(t *testing.T) {
 	var inputBuffer = [16]byte{}
 	copy(inputBuffer[:], DecryptedText[:])
 
-	Encrypt(&inputBuffer, &Key)
+	EncryptBlock(&inputBuffer, &Key)
 
 	if !bytes.Equal(inputBuffer[:], EncryptedText[:]) {
 		t.Errorf("Encrypted text doesn't match: got %x, expected %x", inputBuffer, EncryptedText)
