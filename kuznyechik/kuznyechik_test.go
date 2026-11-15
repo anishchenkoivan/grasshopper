@@ -46,3 +46,15 @@ func TestKuznyechik_FastEncrypt(t *testing.T) {
 		t.Errorf("Encrypted text doesn't match: got %x, expected %x", inputBuffer, EncryptedText)
 	}
 }
+
+func TestKuznyechik_Decrypt(t *testing.T) {
+	var inputBuffer = make([]byte, 16)
+	copy(inputBuffer, EncryptedText[:])
+
+	k := NewKuznyechik(Key)
+	k.Decrypt(&inputBuffer)
+
+	if !bytes.Equal(inputBuffer, DecryptedText[:]) {
+		t.Errorf("Decrypted text doesn't match: got %x, expected %x", inputBuffer, DecryptedText)
+	}
+}

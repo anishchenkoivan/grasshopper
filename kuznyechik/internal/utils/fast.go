@@ -3,9 +3,8 @@ package utils
 import "unsafe"
 
 var LsTable [16][256][2]uint64
-var LsTableReady = false
 
-func ComputeLsTable() {
+func init() {
 	for position := range 16 {
 		for value := range 256 {
 			var block [16]byte
@@ -14,7 +13,6 @@ func ComputeLsTable() {
 			LsTable[position][value] = *(*[2]uint64)(unsafe.Pointer(&block))
 		}
 	}
-	LsTableReady = true
 }
 
 func FastLs(block *[16]byte) {

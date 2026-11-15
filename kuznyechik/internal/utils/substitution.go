@@ -15,10 +15,22 @@ var pi = []byte{252, 238, 221, 17, 207, 110, 49, 22, 251, 196, 250, 218, 35, 197
 	97, 32, 113, 103, 164, 45, 43, 9, 91, 203, 155, 37, 208, 190, 229, 108, 82, 89, 166,
 	116, 210, 230, 244, 180, 192, 209, 102, 175, 194, 57, 75, 99, 182}
 
+var piReverse = make([]byte, 256)
+
+func init() {
+	for i, v := range pi {
+		piReverse[v] = byte(i)
+	}
+}
+
 func S(inputBlock *[16]byte) {
 	for i, b := range inputBlock {
 		inputBlock[i] = pi[b]
 	}
 }
 
-func SReverse(inputBlock *[16]byte) {}
+func SReverse(inputBlock *[16]byte) {
+	for i, b := range inputBlock {
+		inputBlock[i] = piReverse[b]
+	}
+}

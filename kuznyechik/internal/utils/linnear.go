@@ -33,6 +33,18 @@ func L(block *[16]byte) {
 	}
 }
 
-func LReverse(block *[16]byte) {
+func rReverse(block *[16]byte) {
+	var feedback byte
+	for i := range 15 {
+		feedback ^= gf(block[i+1], lc[i])
+	}
+	recovered := block[0] ^ feedback
+	copy(block[:15], block[1:])
+	block[15] = recovered
+}
 
+func LReverse(block *[16]byte) {
+	for range 16 {
+		rReverse(block)
+	}
 }
