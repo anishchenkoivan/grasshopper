@@ -8,12 +8,26 @@ import (
 
 const inputSizeMb = 10
 
-func BenchmarkEncrypt(b *testing.B) {
+func BenchmarkKuznyechik_Encrypt(b *testing.B) {
 	key := testutil.GenerateKey()
 	inputData := testutil.PrepareIncrementalTestData(inputSizeMb)
 	kuznyechik := NewKuznyechik(key)
 
 	b.SetBytes(int64(len(inputData)))
 	b.ResetTimer()
-	kuznyechik.Encrypt(inputData)
+	for i := 0; i < b.N; i++ {
+		kuznyechik.Encrypt(&inputData)
+	}
+}
+
+func BenchmarkKuznyechik_FastEncrypt(b *testing.B) {
+	key := testutil.GenerateKey()
+	inputData := testutil.PrepareIncrementalTestData(inputSizeMb)
+	kuznyechik := NewKuznyechik(key)
+
+	b.SetBytes(int64(len(inputData)))
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		kuznyechik.FastEncrypt(&inputData)
+	}
 }

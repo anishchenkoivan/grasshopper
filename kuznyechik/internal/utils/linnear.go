@@ -9,7 +9,7 @@ func gf(a, b byte) byte {
 			c ^= a
 		}
 		if a&0x80 != 0 {
-			a = a<<1 ^ 0xC3 // 1100011
+			a = a<<1 ^ 0xC3 // 11000011
 		} else {
 			a <<= 1
 		}
