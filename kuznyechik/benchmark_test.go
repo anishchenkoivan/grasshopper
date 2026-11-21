@@ -31,3 +31,16 @@ func BenchmarkKuznyechik_FastEncrypt(b *testing.B) {
 		kuznyechik.FastEncrypt(&inputData)
 	}
 }
+
+func BenchmarkKuznyechik_EncryptCbc(b *testing.B) {
+	key := testutil.GenerateKey()
+	inputData := testutil.PrepareIncrementalTestData(inputSizeMb)
+	kuznyechik := NewKuznyechik(key)
+	iv := testutil.GetRandomIv()
+
+	b.SetBytes(int64(len(inputData)))
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		kuznyechik.EncryptCbc(&inputData, &iv)
+	}
+}

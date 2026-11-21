@@ -58,3 +58,17 @@ func TestKuznyechik_Decrypt(t *testing.T) {
 		t.Errorf("Decrypted text doesn't match: got %x, expected %x", inputBuffer, DecryptedText)
 	}
 }
+
+func TestKuznyechik_EncryptCbc(t *testing.T) {
+	var inputBuffer = make([]byte, 64)
+	sourceData := testutil.PrepareIncrementalTestDataOfBlocks(4)
+	iv := testutil.GetRandomIv()
+
+	copy(inputBuffer, sourceData[:])
+	k := NewKuznyechik(Key)
+	k.EncryptCbc(&inputBuffer, &iv)
+	k.DecryptCbcSlow(&inputBuffer, &iv)
+	if !bytes.Equal(inputBuffer, sourceData[:]) {
+		t.Errorf("Encrypted text doesn't match: got %x, expected %x", inputBuffer, sourceData)
+	}
+}
